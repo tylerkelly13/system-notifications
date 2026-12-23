@@ -29,4 +29,3 @@ jobs:
     uses: tylerkelly13/.github/.github/workflows/rust-bump-version.yml@91d001d0c378491e9b1f6a5a2047b3e5e62d1301
     with:
       bump: ${{ inputs.bump }}
-      container-image: tylerkelly/rust-aptupdatechecker-ci:latest
