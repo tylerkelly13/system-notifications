@@ -57,3 +57,6 @@ clean:
 clean-deb:
     rm -rf debian/.debhelper debian/debhelper-build-stamp debian/files debian/*.log debian/*.substvars debian/tmp
     rm -f ../*.deb ../*.ddeb ../*.buildinfo ../*.changes
+
+bump TYPE:
+    ./scripts/bump-version.sh {{TYPE}}

@@ -74,17 +74,21 @@ if [ "$ALLOW_DIRTY" -eq 0 ]; then
   fi
 fi
 
-# Precondition: must be on main.
+# Precondition: must be on main or a release branch.
 CURRENT_BRANCH="$(git rev-parse --abbrev-ref HEAD)"
-if [ "$CURRENT_BRANCH" != "main" ]; then
-  echo "Error: current branch is '$CURRENT_BRANCH', expected 'main'" >&2
+if [[ "$CURRENT_BRANCH" != "main" && "$CURRENT_BRANCH" != release/* ]]; then
+  echo "Error: current branch is '$CURRENT_BRANCH', expected 'main' or 'release/*'" >&2
   exit 2
 fi
 
-# Pull latest main with fast-forward only. Skip if --allow-dirty (CI's
-# checkout is already at the desired ref and may be in detached state).
+# Pull the current branch with fast-forward only. Skip if --allow-dirty (CI's
+# checkout is already at the desired ref and may be in detached state) or if
+# the branch is not on origin yet.
 if [ "$ALLOW_DIRTY" -eq 0 ]; then
-  git pull --ff-only origin main
+  REMOTE_HEAD="$(git ls-remote --heads origin "refs/heads/$CURRENT_BRANCH")"
+  if [ -n "$REMOTE_HEAD" ]; then
+    git pull --ff-only origin "$CURRENT_BRANCH"
+  fi
 fi
 
 # Read the version from the [package] section of Cargo.toml.
